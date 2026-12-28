@@ -1,6 +1,6 @@
 """python som.py saida.wav  -> trilha sintetizada, sincronizada com filme.py"""
 import sys, wave, numpy as np
-SR, DUR = 44100, 9.208; N = int(SR * DUR); out = np.zeros((N, 2)); g = np.random.default_rng(3); T = np.arange(N) / SR
+SR, DUR = 44100, 15.417; N = int(SR * DUR); out = np.zeros((N, 2)); g = np.random.default_rng(3); T = np.arange(N) / SR
 def put(t, s, vol, pan=0.):
     i = int(t * SR); s = s[:N - i]; out[i:i + len(s)] += s[:, None] * vol * np.array([np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)])
 def band(n, lo, hi):
@@ -17,6 +17,12 @@ for t0, f in ((4.38, 1318.5), (4.75, 1760.)): put(t0, bell(f), .13, .5)       # 
 scale = [2093, 1760, 1568, 1318.5, 1174.7, 1046.5, 880, 784, 659.3, 587.3, 523.3, 440, 392, 329.6, 261.6]
 for i in range(15): put(6.1 + i * .085, bell(scale[i], 1.4), .055 + .002 * i, .6 - .04 * i)  # luz a luz, adormece
 for t0, f, v in ((7.55, 523.3, .10), (7.95, 392., .09), (8.30, 329.6, .09), (8.30, 261.6, .08)): put(t0, bell(f, 2.6), v, .1)
+for i in range(26):                                                          # gotas, cada vez mais juntas
+    t0 = 9.8 + 3.6 * (i / 26) ** .7; f = 700 + 900 * g.random(); n = int(.16 * SR); t = np.arange(n) / SR; put(t0, np.sin(2 * np.pi * (f * t + 2600 * t * t)) * np.exp(-t * 34) * np.minimum(1, t / .002), .05 + .05 * g.random(), g.random() * 1.2 - .6)
+n = int(3.4 * SR); put(10.6, band(n, 350, 1500) * np.sin(np.pi * np.arange(n) / n) ** 2 * (.6 + .4 * np.sin(np.arange(n) / SR * 21)), .09)   # agua correndo
+for t0, p, f0 in ((10.3, .7, 3300), (11.9, -.7, 2900), (12.5, .5, 3500), (14.1, -.4, 3100)):   # passarinhos
+    for k in range(3): n = int(.11 * SR); u = np.arange(n) / n; put(t0 + k * .16, np.sin(2 * np.pi * np.cumsum(f0 + 700 * np.sin(np.pi * u) * (1 if k % 2 else -.6)) / SR) * np.sin(np.pi * u) ** 2, .022, p)
+for t0, f, v in ((13.7, 523.3, .09), (13.95, 659.3, .09), (14.2, 784., .09), (14.5, 1046.5, .10)): put(t0, bell(f, 1.9), v, .3)   # as luzinhas acendem
 wet = np.zeros_like(out)                                                      # sala
 for d, a in ((.043, .30), (.071, .24), (.113, .18), (.171, .12), (.239, .08)): k = int(d * SR); wet[k:, 0] += out[:-k, 1] * a; wet[k:, 1] += out[:-k, 0] * a
 out = (out + wet) * np.minimum(1, np.minimum(T / .25, (DUR - T) / .35))[:, None]; out *= .7 / np.abs(out).max()

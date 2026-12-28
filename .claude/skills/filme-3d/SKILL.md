@@ -45,3 +45,9 @@ bash .claude/skills/filme-3d/scripts/finalizar.sh PASTA som.wav saida.mp4
 - Mão que acena e estrela cortadas na borda: conferir os extremos do movimento, não só o meio.
 - Árvore perto demais da câmera; neve do pinheiro pequeno parecendo garra (`snowy` baixo).
 - Boca escondida pelo cachecol quando a cabeça abaixa.
+- `body.children` não devolve as peças em ordem fixa: localizar cada uma pelo nome.
+- Água lisa parece papel: precisa de ondinhas no relevo e de uma luz larga, visível só no reflexo, do lado oposto à câmera. Forte demais, o reflexo tapa o que boia.
+
+## Derreter (ver `sag`, `melt_v` e `headM4` em `boa-noite/filme.py`)
+
+O corpo achata e alarga embaixo, a cabeça gira até o rosto ficar para cima e se achata junto com ele, e o chão afunda de leve para a água encontrar a própria margem. O que não é neve fica boiando.
