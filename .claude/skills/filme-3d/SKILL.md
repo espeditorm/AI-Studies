@@ -27,8 +27,10 @@ O `bpy` exige a versão exata do Python (3.13 para o Blender 5.x). Instalar fora
 ```
 b3d/bin/python filme.py PASTA 24,98,200 50 12      # quadros, escala %, amostras
 b3d/bin/python filme.py PASTA tudo 75 14
-bash .claude/skills/filme-3d/scripts/finalizar.sh PASTA som.wav saida.mp4
+bash .claude/skills/filme-3d/scripts/finalizar.sh PASTA som.wav saida.mp4 24 legendas.ass   # as duas últimas são opcionais
 ```
+
+Para o som, usar as peças de `scripts/trilha.py`. Cada filme leva um `roteiro.md` com planos, texto na tela, som, narração opcional e legenda. Modelos: `so-mais-uma-luz`, `nivel-do-mar`, `plantou-o-que-tinha`.
 
 ## Regras
 
@@ -51,3 +53,9 @@ bash .claude/skills/filme-3d/scripts/finalizar.sh PASTA som.wav saida.mp4
 ## Derreter (ver `sag`, `melt_v` e `headM4` em `boa-noite/filme.py`)
 
 O corpo achata e alarga embaixo, a cabeça gira até o rosto ficar para cima e se achata junto com ele, e o chão afunda de leve para a água encontrar a própria margem. O que não é neve fica boiando.
+
+## Fogo, vidro e água (ver `apocalipse.py` e `nivel-do-mar/filme.py`)
+
+- Fogo: cartões com ruído que sobe, misturados por transparência. Somar luz empilhada estoura para bege.
+- Vidro fino: transparente com reflexo pela borda (`Facing`). Com `Fresnel`, a face de trás reflete tudo e fica preta.
+- O que aparece no reflexo pode ser um objeto invisível para a câmera, posto na posição espelhada.

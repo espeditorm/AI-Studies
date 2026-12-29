@@ -1,0 +1,12 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV
+Style: F,Liberation Serif,68,&H00EAF4FF,&H50000000,&H70000000,0,-1,1,2,3,2,110,110,400
+[Events]
+Format: Layer, Start, End, Style, Text
+Dialogue: 0,0:00:00.40,0:00:03.20,F,{\fad(350,350)\blur1}Ele nunca tinha visto uma árvore.
+Dialogue: 0,0:00:04.90,0:00:07.60,F,{\fad(350,350)\blur1}Mas sabia que faltava uma.
+Dialogue: 0,0:00:10.60,0:00:13.10,F,{\fad(350,350)\blur1}Então plantou o que tinha.

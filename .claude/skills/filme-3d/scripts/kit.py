@@ -95,6 +95,11 @@ def ball(name, r, mat, seg=64, lump=0., freq=3., seed=0.):
     for i in range(n):
         for j in range(seg): F.append((i * seg + j, (i + 1) * seg + j, (i + 1) * seg + (j + 1) % seg, i * seg + (j + 1) % seg))
     return mesh(name, V, F, mat)
+def rbox(name, size, r, mat, seg=5):
+    """caixa de cantos arredondados, centrada na origem"""
+    import bmesh; bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1); [setattr(v, 'co', Vector([v.co[k] * size[k] for k in range(3)])) for v in bm.verts]
+    bmesh.ops.bevel(bm, geom=bm.edges[:], offset=r, segments=seg, profile=.5, affect='EDGES'); me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); me.materials.append(mat)
+    o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o); return o
 def curve(P, n):
     """Catmull-Rom por pontos de qualquer dimensão"""
     P = np.asarray(P, float); m = len(P) - 1; out = []

@@ -1,0 +1,12 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV
+Style: F,Liberation Serif,68,&H00EAF4FF,&H50000000,&H70000000,0,-1,1,2,3,2,110,110,400
+[Events]
+Format: Layer, Start, End, Style, Text
+Dialogue: 0,0:00:00.40,0:00:03.10,F,{\fad(350,350)\blur1}Tinha uma lua inteira no céu.
+Dialogue: 0,0:00:03.90,0:00:06.70,F,{\fad(350,350)\blur1}Ela preferiu a que respondia.
+Dialogue: 0,0:00:08.30,0:00:10.80,F,{\fad(350,350)\blur1}Até acabar a bateria.
