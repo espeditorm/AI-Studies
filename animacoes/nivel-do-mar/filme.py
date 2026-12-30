@@ -25,6 +25,7 @@ WX, WZ, WW, WH = .62, 1.98, 1.30, 1.50                # janela
 box('p1', (4, .12, 4.4), (WX - WW / 2 - 2, 2.06, 1.6), wall); box('p2', (4, .12, 4.4), (WX + WW / 2 + 2, 2.06, 1.6), wall); box('p3', (WW + .3, .12, 2.), (WX, 2.065, WZ + WH / 2 + 1), wall); box('p4', (WW + .3, .12, 2.), (WX, 2.065, WZ - WH / 2 - 1), wall)
 box('pe', (.1, 7, 4.4), (-2.1, -1.4, 1.6), wall); box('pd', (.1, 7, 4.4), (2.5, -1.4, 1.6), wall); box('teto', (5, 7, .1), (.2, -1.4, 3.75), white)
 for i in range(16): box('tabua', (.305, 7, .06), (-2.1 + i * .31, -1.4, -.03 + .004 * rnd(i)), wood, .008)
+box('contrapiso', (5.2, 7.2, .04), (.2, -1.4, -.09), wood)   # tapa as frestas entre as tábuas
 box('rodape', (4.6, .04, .18), (.2, 1.98, .09), white)
 for x in (-1, 1): box('caixilho', (.07, .16, WH + .14), (WX + x * WW / 2, 2.0, WZ), white)
 for z in (-1, 1): box('caixilho', (WW + .14, .18, .07), (WX, 1.99, WZ + z * WH / 2), white)
