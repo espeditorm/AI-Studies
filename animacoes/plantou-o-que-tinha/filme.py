@@ -83,7 +83,7 @@ Q0 = np.array([(0, 0, 0), (.5, .24, 0), (1, .20, 0), (1.12, 0, 0), (1, -.20, 0),
 LR = []
 for p, i, t0 in LF: a = rnd(i, 5) * math.tau; M = (Rz(math.degrees(a)) @ Matrix.Rotation(-.5 + 1.1 * rnd(i, 6), 4, 'Y') @ Matrix.Rotation(rnd(i, 7) * 1.6 - .8, 4, 'X')).to_3x3(); LR.append(np.array(M) * (.10 + .08 * rnd(i, 8)))
 LP = np.array([p[:] for p, _, _ in LF]); LT = np.array([t for *_, t in LF]); LR = np.array(LR); print('galhos', len(br), 'lampadas', len(tb), 'folhas', len(LF), flush=True)
-drops = [ball('gota', (.006, .006, .012), Mat('agua', (.35, .65, .75), .08, Coat_Weight=1., Emission_Color=(.2, .5, .6), Emission_Strength=.25).m if i == 0 else None, 12) for i in range(54)]
+drops = [ball('gota', (.0055, .0055, .019), Mat('agua', (.35, .65, .75), .08, Coat_Weight=1., Emission_Color=(.35, .75, .85), Emission_Strength=.4).m if i == 0 else None, 12) for i in range(90)]
 for o in drops[1:]: o.data = drops[0].data
 wet = ball('molhado', (.17, .15, .03), Mat('lama', (.018, .011, .008), .12, Coat_Weight=1.).m, 40, .2, 4, 5); wet.location = MP + V_((0, 0, .02))
 # ===== LUZ =====
@@ -99,7 +99,7 @@ def pose(t):
     if sh == 0:                                     # caminha da esquerda para a direita
         x = -1.45 + .50 * t; yaw = 90 - 8 * math.sin(t * .9); s = x / (2 * st); R0 = Rz(yaw); bob = .018 * abs(math.sin(s * math.tau)); pos = V_((x, .05, bob + gh(x, .05))); pitch = 3; ro = 5 * math.sin(s * math.tau)
     elif sh == 1:
-        kn = ss(5.1, 5.9, t) * ss(6.75, 6.35, t); pour = ss(6.55, 6.95, t) * ss(8.3, 7.75, t); x = HOME.x; yaw = YAW; pos = HOME + V_((0, 0, -.10 * kn + .006 * math.sin(t * 2.2))); pitch = 4 + 26 * kn * ss(5.2, 5.9, t) + 31 * pour; ro = 3 * math.sin(t * 9) * ss(4.0, 4.1, t) * ss(4.85, 4.75, t)
+        kn = ss(5.1, 5.9, t) * ss(6.75, 6.35, t); pour = ss(6.55, 6.95, t) * ss(8.3, 7.75, t); x = HOME.x; yaw = YAW; pos = HOME + V_((0, 0, -.10 * kn + .006 * math.sin(t * 2.2))); pitch = 4 + 26 * kn * ss(5.2, 5.9, t) + 17 * pour; ro = 3 * math.sin(t * 9) * ss(4.0, 4.1, t) * ss(4.85, 4.75, t)
     else:                                           # sentado, espera, e a luz volta
         jump = ss(12.15, 12.3, t) * ss(12.55, 12.35, t); yaw = YAW - 14 * ss(9.2, 10.5, t); pos = HOME - DIR * .12 + V_((0, 0, -.215 + .004 * math.sin(t * 2) + .035 * jump)); pitch = -5 - 9 * ss(9.3, 10.6, t) + 9 * ss(11.3, 12.0, t); ro = 2 * math.sin(t * 1.3)
     R_ = Rz(yaw) @ Matrix.Translation((0, 0, .30)) @ Matrix.Rotation(math.radians(pitch), 4, 'X') @ Matrix.Rotation(math.radians(ro), 4, 'Y') @ Matrix.Translation((0, 0, -.30)); M = Matrix.Translation(pos) @ R_; body.matrix_world = M; Y0 = Matrix.Translation(V_((pos.x, pos.y, 0))) @ Rz(yaw)
@@ -133,7 +133,7 @@ def pose(t):
     # água
     tip = M @ V_((0, -.56, .713)); fd = (M.to_3x3() @ V_((0, -.72, .62))).normalized(); pr = ss(6.85, 7.0, t) * ss(7.95, 7.8, t) if sh == 1 else 0
     for i, o in enumerate(drops):
-        a = ((t * 2.6 + rnd(i, 1)) % 1) * .42; v = fd * .55 + V_([(rnd(i, k) - .5) * .30 for k in (2, 3, 4)]); p = tip + V_([(rnd(i, k) - .5) * .09 for k in (5, 6, 7)]) + v * a + V_((0, 0, -4.9 * a * a)); o.location = p; o.hide_render = pr < .5 or p.z < MP.z + .05
+        a = ((t * 2.6 + rnd(i, 1)) % 1) * .42; v = fd * .55 + V_([(rnd(i, k) - .5) * .30 for k in (2, 3, 4)]); p = tip + V_([(rnd(i, k) - .5) * .09 for k in (5, 6, 7)]) + v * a + V_((0, 0, -4.9 * a * a)); o.location = p; o.hide_render = pr < .5 or p.z < MP.z + .05 or (p - H @ V_((0, 0, .16))).length < .115
     wk = ss(7.0, 7.9, t); wet.scale = (max(.01, wk),) * 3; mound.scale = (1 + .06 * wk,) * 3
     # árvore
     for o, (C, r, t0, du, lv) in zip(bo, br):
